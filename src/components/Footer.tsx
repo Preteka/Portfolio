@@ -5,7 +5,7 @@ const Footer = () => {
   const [visitorCount, setVisitorCount] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch('/api/stats')
+    fetch(`${import.meta.env.VITE_API_URL}/api/stats`)
       .then(res => res.json())
       .then(data => {
         if(data.success) {
